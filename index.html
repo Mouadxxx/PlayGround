@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#251b33" />
+  <title>Sunset Run — Street Basketball</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="Sunset Run street basketball game">
+    <canvas id="court" aria-label="Basketball court game area"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="top-hud">
+      <div class="brand-lockup">
+        <div class="brand-mark">SR<span>·</span></div>
+        <div><div class="eyebrow">ROOFTOP RUN</div><div class="court-label">SUNSET COURT <span>01</span></div></div>
+      </div>
+      <div class="scoreboard" aria-live="polite">
+        <div class="score-side"><span class="side-label">YOU</span><strong id="player-score">00</strong></div>
+        <div class="score-mid"><i></i><span>TO</span><i></i><small>21</small></div>
+        <div class="score-side opponent-score"><span class="side-label">CPU</span><strong id="cpu-score">00</strong></div>
+      </div>
+      <button class="icon-button sound-toggle" id="sound-button" aria-label="Toggle sound" title="Sound on"><span class="sound-icon">♫</span><span class="sound-dot"></span></button>
+    </header>
+
+    <div class="game-badges">
+      <div class="possession-pill"><span class="possession-dot"></span><span id="possession-label">YOUR BALL</span></div>
+      <div class="streak-pill" id="streak-pill"><span class="flame">♨</span><span>ON FIRE</span><b id="streak-count">3</b></div>
+    </div>
+
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="shot-meter" id="shot-meter" aria-hidden="true"><span id="meter-fill"></span><b>RELEASE</b></div>
+
+    <footer class="controls">
+      <div class="move-control">
+        <div class="move-orb"><span class="arrows">↔</span><small>MOVE</small></div>
+        <div class="control-copy"><b>DRAG TO DRIVE</b><span>Find your space</span></div>
+      </div>
+      <div class="right-controls">
+        <div class="action-hint" id="action-hint">SWIPE UP TO SHOOT</div>
+        <button class="shoot-button" id="shoot-button" aria-label="Hold and swipe up to shoot">
+          <span class="shoot-flare"></span><span class="ball-glyph">◉</span><span class="shoot-label">SHOOT</span>
+        </button>
+      </div>
+      <button class="restart-button" id="restart-button" aria-label="Restart game" title="Restart game"><span>↻</span></button>
+    </footer>
+
+    <div class="micro-hint"><span class="tap-ring"></span><span>TAP NEAR THEM TO STEAL / BLOCK</span></div>
+
+    <section class="result-screen" id="result-screen" aria-hidden="true">
+      <div class="result-card"><div class="result-kicker">FINAL BUZZER</div><div class="result-title" id="result-title">YOU RUN THIS COURT.</div><p id="result-copy">First to 21.</p><button id="play-again">RUN IT BACK <span>↗</span></button></div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
